@@ -3,10 +3,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { createPost, fetchPosts } from '@/lib/api';
+import { API_URL } from '@/lib/config';
 import PublishModal from '@/components/publish-modal';
 import Link from 'next/link';
-
-const API_URL = 'http://localhost:5000';
 
 export default function PosterDashboard() {
   const [content, setContent] = useState('');

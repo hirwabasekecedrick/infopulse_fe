@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:5000';
+import { API_URL } from './config';
 
 export async function fetchPosts() {
   const res = await fetch(`${API_URL}/posts`, { cache: 'no-store' });
