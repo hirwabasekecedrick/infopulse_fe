@@ -9,6 +9,7 @@ export async function fetchPosts() {
 export async function createPost(
   content: string,
   token: string,
+  title?: string,
   imageUrl?: string,
   tags?: string[],
   links?: { url: string; title?: string }[],
@@ -20,7 +21,7 @@ export async function createPost(
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${token}`
     },
-    body: JSON.stringify({ content, imageUrl, tags, links, eventId }),
+    body: JSON.stringify({ title, content, imageUrl, tags, links, eventId }),
   });
   if (!res.ok) throw new Error('Failed to create post');
   return res.json();
