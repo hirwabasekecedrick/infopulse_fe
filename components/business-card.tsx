@@ -37,7 +37,7 @@ export default function BusinessCard({ business, onView }: { business: Business;
       {/* Cover Image */}
       <div className="relative h-36 overflow-hidden bg-gradient-to-br from-green-100 to-emerald-50">
         <img
-          src={business.coverImage}
+          src={business.coverImage || 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=300&fit=crop'}
           alt={business.name}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
@@ -53,7 +53,7 @@ export default function BusinessCard({ business, onView }: { business: Business;
       <div className="px-5 -mt-8 relative">
         <div className="flex items-end gap-3 mb-3">
           <div className="w-16 h-16 rounded-xl border-4 border-white bg-white shadow-md overflow-hidden flex-shrink-0">
-            <img src={business.logo} alt={business.name} className="w-full h-full object-cover" />
+            <img src={business.logo || 'https://images.unsplash.com/photo-1562774053-701939374585?w=100&h=100&fit=crop'} alt={business.name} className="w-full h-full object-cover" />
           </div>
           <div className="pb-1">
             <h3 className="font-bold text-lg text-gray-900 group-hover:text-green-700 transition-colors leading-tight">

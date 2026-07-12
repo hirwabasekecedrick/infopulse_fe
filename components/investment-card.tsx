@@ -10,7 +10,8 @@ interface Investment {
   location: string;
   status: 'Open' | 'Closing Soon' | 'Coming Soon';
   roi: string;
-  image: string;
+  image?: string;
+  imageUrl?: string;
   featured?: boolean;
 }
 
@@ -45,7 +46,7 @@ export default function InvestmentCard({ investment }: { investment: Investment 
       {/* Image */}
       <div className="relative h-48 overflow-hidden bg-gradient-to-br from-green-100 to-emerald-50">
         <img
-          src={investment.image}
+          src={investment.imageUrl || investment.image || 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&h=400&fit=crop'}
           alt={investment.title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
