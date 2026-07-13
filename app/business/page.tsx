@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { Suspense, useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { fetchBusinesses, createBusiness, deleteBusiness } from '@/lib/api';
@@ -10,6 +10,14 @@ import BusinessProfileForm from '@/components/business-profile-form';
 const CATEGORIES = ['All', 'Technology', 'Healthcare', 'Finance', 'Education', 'Hospitality', 'Manufacturing', 'Agriculture', 'Construction', 'Professional Services', 'Retail'];
 
 export default function BusinessPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-gray-50 flex items-center justify-center"><div className="animate-pulse text-gray-400">Loading...</div></div>}>
+      <BusinessPageContent />
+    </Suspense>
+  );
+}
+
+function BusinessPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
