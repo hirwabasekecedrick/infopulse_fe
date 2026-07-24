@@ -1,4 +1,7 @@
+'use client';
+
 import Link from 'next/link';
+import Image from 'next/image';
 
 const FEATURES = [
   {
@@ -91,19 +94,22 @@ export default function Home() {
       <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-green-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
+            <div className="h-10 overflow-hidden">
+              <Image src="/logoo.png" alt="InfoPulse Logo" width={120} height={40} className="object-contain" />
             </div>
-            <span className="font-bold text-lg text-gray-900">InfoPulse</span>
           </Link>
           <nav className="flex items-center gap-2">
             <Link
               href="/investments"
-              className="text-sm font-medium text-gray-600 hover:text-green-600 px-3 py-2 rounded-lg hover:bg-green-50 transition-colors"
+              className="text-sm font-medium text-gray-500 hover:text-green-600 px-2 sm:px-3 py-2 rounded-lg hover:bg-green-50 transition-colors hidden sm:block"
             >
               Investments
+            </Link>
+            <Link
+              href="/messaging"
+              className="text-sm font-medium text-gray-500 hover:text-green-600 px-2 sm:px-3 py-2 rounded-lg hover:bg-green-50 transition-colors hidden sm:block"
+            >
+              Bulk Messaging
             </Link>
             <Link
               href="/business"
@@ -268,16 +274,16 @@ export default function Home() {
       <footer className="border-t border-green-100 bg-green-50/30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-md bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
-                <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-              </div>
-              <span className="text-sm font-bold text-gray-700">InfoPulse</span>
+            <div className="h-8 overflow-hidden">
+              <Image src="/logoo.png" alt="InfoPulse Logo" width={100} height={32} className="object-contain" />
             </div>
             <div className="flex items-center gap-6 text-sm text-gray-500">
-              <Link href="/investments" className="hover:text-green-600 transition-colors">Investments</Link>
+              <li>
+                <Link href="/investments" className="hover:text-green-600 transition-colors">Investments</Link>
+              </li>
+              <li>
+                <Link href="/messaging" className="hover:text-green-600 transition-colors">Bulk Messaging</Link>
+              </li>
               <Link href="/business" className="hover:text-green-600 transition-colors">Business</Link>
               <Link href="/poster/dashboard" className="hover:text-green-600 transition-colors">Post</Link>
             </div>

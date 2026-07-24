@@ -55,11 +55,11 @@ export default function InvestmentCard({ investment }: { investment: Investment 
           <span className={`px-2.5 py-1 rounded-lg text-xs font-bold border ${STATUS_STYLES[investment.status]}`}>
             {investment.status}
           </span>
-          {investment.featured && (
+          {/* {investment.featured && (
             <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-green-600 text-white">
               Featured
             </span>
-          )}
+          )} */}
         </div>
         <div className="absolute bottom-3 right-3">
           <span className={`px-2.5 py-1 rounded-lg text-xs font-bold ${CATEGORY_COLORS[investment.category] || 'bg-gray-50 text-gray-700'}`}>

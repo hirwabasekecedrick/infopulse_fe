@@ -2,10 +2,12 @@
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { fetchInvestments, createInvestment, deleteInvestment } from '@/lib/api';
 import InvestmentCard from '@/components/investment-card';
 import InvestmentFilters, { type FilterState } from '@/components/investment-filters';
+import ProtectedRoute from '@/components/protected-route';
 
 const INVESTMENT_CATEGORIES = [
   'Real Estate', 'Technology', 'Agriculture', 'Energy', 'Finance',
@@ -144,21 +146,20 @@ export default function InvestmentsContent() {
   };
 
   return (
+    <ProtectedRoute>
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-green-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
-              <svg className="w-4.5 h-4.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
+            <div className="h-10 overflow-hidden">
+              <Image src="/logoo.png" alt="InfoPulse Logo" width={120} height={40} className="object-contain" />
             </div>
-            <span className="font-bold text-lg text-gray-900">InfoPulse</span>
           </Link>
           <nav className="flex items-center gap-1 sm:gap-2">
             <Link href="/" className="text-sm font-medium text-gray-500 hover:text-green-600 px-2 sm:px-3 py-2 rounded-lg hover:bg-green-50 transition-colors">Home</Link>
             <Link href="/business" className="text-sm font-medium text-gray-500 hover:text-green-600 px-2 sm:px-3 py-2 rounded-lg hover:bg-green-50 transition-colors hidden sm:block">Business</Link>
+            <Link href="/messaging" className="text-sm font-medium text-gray-500 hover:text-green-600 px-2 sm:px-3 py-2 rounded-lg hover:bg-green-50 transition-colors hidden sm:block">Bulk Messaging</Link>
             <Link href="/poster/dashboard" className="text-sm font-medium text-gray-500 hover:text-green-600 px-2 sm:px-3 py-2 rounded-lg hover:bg-green-50 transition-colors hidden sm:block">Post</Link>
             {user ? (
               <Link href="/poster/dashboard" className="text-sm font-semibold bg-green-600 text-white px-4 sm:px-5 py-2 rounded-lg hover:bg-green-700 transition-colors shadow-sm shadow-green-200">Dashboard</Link>
@@ -328,5 +329,6 @@ export default function InvestmentsContent() {
         </div>
       </div>
     </div>
+    </ProtectedRoute>
   );
 }

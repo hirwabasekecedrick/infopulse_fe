@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { createPost, fetchPosts, fetchTags, fetchEvents, createEvent } from '@/lib/api';
 import { API_URL } from '@/lib/config';
 import Link from 'next/link';
+import Image from 'next/image';
+import ProtectedRoute from '@/components/protected-route';
 
 const MAX_WORDS = 250;
 const MAX_HEADER_CHARS = 200;
@@ -69,6 +71,7 @@ export default function PosterDashboard() {
   const [newEvent, setNewEvent] = useState({ title: '', description: '', date: '', location: '' });
   const [selectedAction, setSelectedAction] = useState<string | null>(null);
   const [showActionPicker, setShowActionPicker] = useState(false);
+  const [showUserMenu, setShowUserMenu] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
@@ -218,36 +221,37 @@ export default function PosterDashboard() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="flex items-center gap-3 text-gray-400">
-          <svg className="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
-            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-          </svg>
-          <span className="text-sm font-medium">Loading...</span>
+      <ProtectedRoute>
+        <div className="min-h-screen bg-white flex items-center justify-center">
+          <div className="flex items-center gap-3 text-gray-400">
+            <svg className="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+            </svg>
+            <span className="text-sm font-medium">Loading...</span>
+          </div>
         </div>
-      </div>
+      </ProtectedRoute>
     );
   }
 
   return (
+    <ProtectedRoute>
     <div className="min-h-screen bg-gray-50 flex">
       {/* Sidebar */}
       <aside className="w-60 flex-shrink-0 border-r border-green-100 bg-white hidden lg:flex flex-col">
         <div className="px-5 py-5 border-b border-green-100">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
-              <svg className="w-4.5 h-4.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
+            <div className="h-8 overflow-hidden">
+              <Image src="/logoo.png" alt="InfoPulse Logo" width={100} height={32} className="object-contain" />
             </div>
-            <span className="font-bold text-sm text-gray-900">InfoPulse</span>
           </Link>
         </div>
 
         <nav className="flex-1 px-3 py-4 space-y-1">
           {[
             { label: 'Dashboard', href: '/poster/dashboard', icon: 'M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z', active: true },
+            { label: 'Bulk Messaging', href: '/messaging', icon: 'M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25', active: false },
             { label: 'Investments', href: '/investments', icon: 'M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941', active: false },
             { label: 'Businesses', href: '/business', icon: 'M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21', active: false },
             { label: 'All Posts', href: '/', icon: 'M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z', active: false },
@@ -345,7 +349,7 @@ export default function PosterDashboard() {
                 )}
 
                 {/* Step Navigation Pills */}
-                <div className="bg-white border border-green-100 rounded-2xl p-4">
+                {/* <div className="bg-white border border-green-100 rounded-2xl p-4">
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="text-sm font-bold text-gray-900">Steps</h3>
                     <span className="text-xs text-gray-400">
@@ -385,15 +389,15 @@ export default function PosterDashboard() {
                       );
                     })}
                   </div>
-                </div>
+                </div> */}
 
                 {/* Step Content */}
                 <div className="bg-white border border-green-100 rounded-2xl p-6 animate-fade-in-up">
                   {currentStep === 'content' && (
                     <div className="space-y-5">
                       <div>
-                        <h3 className="font-bold text-lg text-gray-900 mb-1">What&apos;s on your mind?</h3>
-                        <p className="text-sm text-gray-400">Write the core content of your post</p>
+                        <h3 className="font-bold text-lg text-gray-900 mb-1">What offer do you have today? </h3>
+                        {/* <p className="text-sm text-gray-400">Write the core content of your post</p> */}
                       </div>
 
                       <div>
@@ -575,7 +579,7 @@ export default function PosterDashboard() {
                           onClick={() => { markStepComplete('tags'); setCurrentStep('links'); }}
                           className="flex-[2] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-green-600 text-white text-sm font-bold hover:bg-green-700 transition-all shadow-sm shadow-green-200"
                         >
-                          {selectedTags.length > 0 ? `Continue (${selectedTags.length} tags)` : 'Skip — no tags'}
+                          {selectedTags.length > 0 ? `Continue` : 'Skip'}
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                           </svg>
@@ -655,7 +659,7 @@ export default function PosterDashboard() {
                           onClick={() => { markStepComplete('links'); setCurrentStep('event'); }}
                           className="flex-[2] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-green-600 text-white text-sm font-bold hover:bg-green-700 transition-all shadow-sm shadow-green-200"
                         >
-                          {links.length > 0 ? `Continue (${links.length} links)` : 'Skip — no links'}
+                          {links.length > 0 ? `Continue` : 'Skip'}
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                           </svg>
@@ -1004,7 +1008,7 @@ export default function PosterDashboard() {
 
             {/* Recent Posts */}
             <div className="mt-10">
-              <h2 className="font-bold text-lg text-gray-900 mb-4">Your Recent Updates</h2>
+              <h2 className="font-bold text-lg text-gray-900 mb-4">Recent Updates</h2>
               {loadingPosts ? (
                 <div className="space-y-4">
                   {[1, 2].map((i) => (
@@ -1075,5 +1079,6 @@ export default function PosterDashboard() {
         </main>
       </div>
     </div>
+    </ProtectedRoute>
   );
 }

@@ -42,11 +42,11 @@ export default function BusinessCard({ business, onView }: { business: Business;
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
         />
-        {business.featured && (
+        {/* {business.featured && (
           <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-xs font-bold bg-green-600 text-white">
             Featured
           </span>
-        )}
+        )} */}
       </div>
 
       {/* Logo + Basic Info */}

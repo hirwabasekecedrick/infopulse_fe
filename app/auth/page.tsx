@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { login, register } from '@/lib/api';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function AuthPage() {
   const [isLogin, setIsLogin] = useState(true);
@@ -48,12 +49,9 @@ export default function AuthPage() {
 
         <div className="relative z-10">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-white/20 flex items-center justify-center">
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
+            <div className="h-10 overflow-hidden">
+              <Image src="/logoo.png" alt="InfoPulse Logo" width={120} height={40} className="object-contain" />
             </div>
-            <span className="font-bold text-lg text-white">InfoPulse</span>
           </Link>
         </div>
 
@@ -87,12 +85,9 @@ export default function AuthPage() {
       <div className="flex-1 flex items-center justify-center p-6 lg:p-12">
         <div className="w-full max-w-sm">
           <Link href="/" className="lg:hidden flex items-center gap-2.5 mb-8">
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
+            <div className="h-10 overflow-hidden">
+              <Image src="/logoo.png" alt="InfoPulse Logo" width={120} height={40} className="object-contain" />
             </div>
-            <span className="font-bold text-lg text-gray-900">InfoPulse</span>
           </Link>
 
           <div className="mb-8">
